@@ -17,14 +17,25 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
 ```
 
 **Your Answer:**
-
+The problem is that the first `.then()` creates the JSON promise but doesn’t return it. So the next `.then()` doesn’t get any data and logs `undefined`. We fix it by returning `response.json()`.
+```js
+fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
+  .then((response) => {
+    if (!response.ok) throw Error("Fetch failed.");
+    return response.json(); // return is needed
+  })
+  .then((data) => {
+    console.log(data); // now it works
+  })
+  .catch((error) => console.error(error.message));
+```
 
 ## Question 2: Development Servers and CORS
 
 A student opens their `index.html` file directly in the browser (using the `file://` protocol). Their `<script type="module">` tag and `fetch()` call both fail. Explain why, and what they should do instead.
 
 **Your Answer:**
-
+When you open the file using `file://`, the browser doesn’t treat it like a real website, so modules and `fetch()` requests get blocked for security reasons (CORS). Instead, you should run the project with a development server like ***Live Server*** or ***Vite***.
 
 ## Question 3: The `fetch` Response Object
 
@@ -36,6 +47,17 @@ const data = await response.json();
 ```
 
 **Your Answer:**
+We check `response.ok` because `fetch()` doesn’t throw an error for things like ***404*** or ***500*** errors. It only throws errors if the internet is down or something breaks completely. So checking `ok` helps catch bad HTTP responses.
+#### Example:
+```js
+const response = await fetch(url);
+
+if (!response.ok) {
+  throw Error("Request failed!");
+}
+
+const data = await response.json();
+```
 
 
 
@@ -60,7 +82,18 @@ const getJoke = () => {
 ```
 
 **Your Answer:**
-
+```js
+const getJoke = async () => {
+  try {
+    const response = await fetch(`https://v2.jokeapi.dev/joke/Programming?type=twopart`);
+  if (!response.ok) throw Error(`Fetch failed. ${response.status}`);
+  }
+  const data = await response.json();
+  return {data, error: null};
+} catch (error) {
+  return {data: null, error};
+};
+```
 
 
 ## Question 5: `event.preventDefault()` and Form Handling
@@ -77,7 +110,17 @@ form.addEventListener('submit', (event) => {
 What is wrong? What happens when they click submit, and how do they fix it?
 
 **Your Answer:**
+The issue is that the form reloads the page when you click submit, so the output disappears right away. You need `event.preventDefault()` to stop the reload.
 
+#### Example
+
+```js
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = form.elements.name.value;
+  document.querySelector("#output").textContent = name;
+});
+```
 
 
 ## Question 6: Putting It All Together
@@ -96,4 +139,11 @@ The steps below describe how to build a form that fetches Pokemon data from `htt
 - J. Create the HTML form with a name input and output elements for displaying results
 
 **Your Answer:**
-
+Correct sequence:
+- **J** Create the HTML form
+- **E** Add submit event listener
+- **B** Prevent page reload
+- **G** Get Pokémon name from input
+- **H** Fetch Pokémon data
+- **C** Check if response is ok
+- **A** Convert response to JSON

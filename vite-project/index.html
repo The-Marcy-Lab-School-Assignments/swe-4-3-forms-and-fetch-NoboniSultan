@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Discovery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main id="app">
+    <p id="success"></p>
+    <p id="error"></p>
+    <form id="pokemon-form">
+      <h2>Catch Discovered Pokémon</h2>
+      <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div>
+        <label for="types">Types:</label>
+        <input type="text" id="types" name="types" required>
+      </div>
+      <div>
+        <label for="isFavorite">Favorite?</label>
+        <input type="checkbox" id="isFavorite" name="isFavorite">
+      </div>
+    </form>
+    <button id="discover-button">Discover New Pokémon</button>
+    <h3>Discovered Pokémon</h3>
+    <ul id="discovered-list">
+    </ul>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
